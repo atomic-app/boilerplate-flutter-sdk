@@ -1,6 +1,7 @@
 # Other build artifacts 
 # - delete these if using your own git repository!
 /android/.gradle/
+/android/.kotlin/
 /android/build/
 
 # Miscellaneous

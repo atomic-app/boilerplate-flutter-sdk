@@ -18,7 +18,7 @@ This boilerplate is provided for demonstration and onboarding purposes only. It 
 
 The iOS and Android project files are in this repository. You do not need to run `flutter create`.
 
-This project pins version 25.2.0 of the Atomic Flutter SDK in `pubspec.yaml`.
+This project pins version 26.1.0 of the Atomic Flutter SDK in `pubspec.yaml`.
 
 ## SDK configuration
 
@@ -33,7 +33,7 @@ Open the [Atomic Workbench](https://workbench.atomic.io/) and go to Configuratio
 | `apiUrl` | Under SDK API Host. |
 | `containerId` | Under Stream containers. |
 
-If you leave these values empty, the app starts and the stream container shows an error state.
+If you leave these values empty, the app starts. On Android, the stream container shows an error state. On iOS, the app stays on the loading indicator until `apiUrl` is a valid URL, because the SDK rejects an empty API base URL.
 
 ### Authentication
 
@@ -45,13 +45,17 @@ Do not ship a hardcoded token. In a real app, generate the JWT on your server an
 
 | Platform | Atomic SDK minimum | This project |
 | --- | --- | --- |
-| iOS | 13.0 | Deployment target 15.0 |
-| Android | 5.0 (API 21) | minSdk 24, targetSdk 35, compileSdk 36 |
+| iOS | 16.0 | Deployment target 16.0 |
+| Android | 7.0 (API 24) | minSdk 24, targetSdk 35, compileSdk 36 |
+
+### iOS dependencies
+
+The Atomic iOS SDK is resolved with Swift Package Manager through the Flutter plugin. The project has no `Podfile`, and you do not need to run `pod install`. Flutter 3.44 and later use Swift Package Manager by default. If you disable it, Flutter falls back to CocoaPods and you must add the `AtomicCards` pod line from the [Atomic Flutter SDK installation guide](https://documentation.atomic.io/sdks/flutter#installation-ios).
 
 ### Android build versions
 
-The Android build pins Gradle 8.14.3, Android Gradle Plugin 8.12.2, and Kotlin 2.2.20. Keep these versions.
+This project is verified with Android Gradle Plugin 9.1.1 and Gradle 9.3.1. Android Gradle Plugin 9.2 and later needs Gradle 9.4.1, which is higher than the Gradle version that Flutter 3.47.2 is tested with.
 
-Android Gradle Plugin 9 fails the build. The `atomic_sdk_flutter` plugin compiles against `compileSdk 31`, which is lower than its own AndroidX dependencies need. Android Gradle Plugin 9 checks this and stops the build. Android Gradle Plugin 8 does not check it.
+On Android Gradle Plugin 9, Flutter prints a warning that the app and the `atomic_sdk_flutter` plugin apply the Kotlin Gradle plugin. This is expected, and the build completes correctly. You do not have to change your project. Flutter continues to develop its built-in Kotlin support, and Atomic will update the SDK in step with that work.
 
 For production apps, follow the official [Atomic Flutter SDK installation guide](https://documentation.atomic.io/sdks/flutter) instead of copying this sample setup directly.

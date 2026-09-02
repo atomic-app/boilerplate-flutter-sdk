@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "action-cards-swiftui-sdk-releases",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/atomic-app/action-cards-swiftui-sdk-releases",
+      "state" : {
+        "revision" : "ebad81ee21a047be8fa75853eba5275bde334b9d",
+        "version" : "26.2.0"
+      }
+    }
+  ],
+  "version" : 2
+}

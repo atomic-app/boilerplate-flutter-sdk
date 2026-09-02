@@ -5,11 +5,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "25.2.0"
-      resolved-ref: "307b00a93df142cda01875919012dc650b34dc73"
+      ref: "26.1.0"
+      resolved-ref: "1597a8b597d11e08b0c22680587fedd08e43e51a"
       url: "https://github.com/atomic-app/atomic-sdk-flutter-releases.git"
     source: git
-    version: "25.2.0"
+    version: "26.1.0"
   characters:
     dependency: transitive
     description:
