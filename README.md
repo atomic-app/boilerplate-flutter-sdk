@@ -10,7 +10,7 @@ This boilerplate is provided for demonstration and onboarding purposes only. It 
 
 ## Quick start
 
-1. Install Flutter. This project is verified with Flutter 3.47.2 and needs Dart 3.0.0 or later.
+1. Install Flutter. This project is verified with Flutter 3.50.1 and needs Dart 3.0.0 or later.
 2. Clone this repository.
 3. Add your Atomic Workbench settings to `lib/atomic_configuration.dart`. See [SDK configuration](#sdk-configuration).
 4. Run `flutter pub get`.
@@ -18,7 +18,7 @@ This boilerplate is provided for demonstration and onboarding purposes only. It 
 
 The iOS and Android project files are in this repository. You do not need to run `flutter create`.
 
-This project pins version 26.1.0 of the Atomic Flutter SDK in `pubspec.yaml`.
+This project pins version 26.3.1 of the Atomic Flutter SDK in `pubspec.yaml`.
 
 ## SDK configuration
 
